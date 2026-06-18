@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import api from '../../services/api';
+
+const Login = () => {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const res = await api.post('users/login/', { username, password });
+            localStorage.setItem('access_token', res.data.access);
+            localStorage.setItem('refresh_token', res.data.refresh);
+            navigate('/dashboard');
+        } catch (err) {
+            setError('Invalid credentials');
+        }
+    };
+
+    return (
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: 'var(--bg-primary)' }}>
+            <div className="card" style={{ width: '400px' }}>
+                <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>Welcome Back</h2>
+                {error && <p style={{ color: 'var(--danger)', textAlign: 'center' }}>{error}</p>}
+                <form onSubmit={handleSubmit}>
+                    <div className="input-group">
+                        <label className="input-label">Username</label>
+                        <input className="input-field" type="text" value={username} onChange={e => setUsername(e.target.value)} required />
+                    </div>
+                    <div className="input-group">
+                        <label className="input-label">Password</label>
+                        <input className="input-field" type="password" value={password} onChange={e => setPassword(e.target.value)} required />
+                    </div>
+                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>Login</button>
+                </form>
+                <p style={{ textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-secondary)' }}>
+                    Don't have an account? <Link to="/register">Sign up</Link>
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export default Login;
