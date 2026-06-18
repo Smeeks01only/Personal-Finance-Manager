@@ -8,17 +8,24 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         try {
             const res = await api.post('users/login/', { username, password });
             localStorage.setItem('access_token', res.data.access);
             localStorage.setItem('refresh_token', res.data.refresh);
             navigate('/dashboard');
         } catch (err) {
-            setError('Invalid credentials');
+            const errorMsg = err.response?.data 
+                ? Object.values(err.response.data).flat().join(', ')
+                : 'Invalid credentials. Please try again.';
+            setError(errorMsg);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -52,7 +59,10 @@ const Login = () => {
                             </button>
                         </div>
                     </div>
-                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>Login</button>
+                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={loading}>
+                        {loading && <div className="spinner"></div>}
+                        {loading ? 'Logging in...' : 'Login'}
+                    </button>
                 </form>
                 <p style={{ textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-secondary)' }}>
                     Don't have an account? <Link to="/register">Sign up</Link>

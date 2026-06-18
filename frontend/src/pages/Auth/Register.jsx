@@ -9,15 +9,22 @@ const Register = () => {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         try {
             await api.post('users/register/', { username, email, password });
             navigate('/login');
         } catch (err) {
-            setError('Registration failed. Please try a different username.');
+            const errorMsg = err.response?.data 
+                ? Object.values(err.response.data).flat().join(', ')
+                : 'Registration failed. Please try again.';
+            setError(errorMsg);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -55,7 +62,10 @@ const Register = () => {
                             </button>
                         </div>
                     </div>
-                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>Register</button>
+                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={loading}>
+                        {loading && <div className="spinner"></div>}
+                        {loading ? 'Creating Account...' : 'Register'}
+                    </button>
                 </form>
                 <p style={{ textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-secondary)' }}>
                     Already have an account? <Link to="/login">Login</Link>
