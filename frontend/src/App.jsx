@@ -8,6 +8,14 @@ import Login from './pages/Auth/Login';
 import Register from './pages/Auth/Register';
 import Layout from './components/Layout';
 
+const ProtectedRoute = ({ children }) => {
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+        return <Navigate to="/login" replace />;
+    }
+    return children;
+};
+
 function App() {
   return (
     <Router>
@@ -16,7 +24,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         
         {/* Protected Routes */}
-        <Route path="/" element={<Layout />}>
+        <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="transactions" element={<Transactions />} />
