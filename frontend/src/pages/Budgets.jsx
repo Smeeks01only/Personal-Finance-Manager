@@ -68,7 +68,7 @@ const Budgets = () => {
 
             {showForm && (
                 <div className="card" style={{ marginBottom: '2rem' }}>
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+                    <form onSubmit={handleSubmit} className="responsive-flex" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
                         <div className="input-group" style={{ flexGrow: 1, marginBottom: 0 }}>
                             <label className="input-label">Category</label>
                             <select className="input-field" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} required>

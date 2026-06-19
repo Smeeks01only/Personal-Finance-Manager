@@ -88,7 +88,7 @@ const Transactions = () => {
 
             {showForm && (
                 <div className="card" style={{ marginBottom: '2rem' }}>
-                    <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <form onSubmit={handleSubmit} className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div className="input-group">
                             <label className="input-label">Amount</label>
                             <input type="number" step="0.01" className="input-field" value={formData.amount} onChange={e => setFormData({...formData, amount: e.target.value})} required />
@@ -128,7 +128,7 @@ const Transactions = () => {
                             <label className="input-label">Description</label>
                             <input type="text" className="input-field" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} />
                         </div>
-                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }} className="responsive-flex">
                             <button type="button" className="btn btn-secondary" onClick={() => setShowForm(false)}>Cancel</button>
                             <button type="submit" className="btn btn-primary">Save Transaction</button>
                         </div>
@@ -136,7 +136,7 @@ const Transactions = () => {
                 </div>
             )}
 
-            <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+            <div className="card table-responsive" style={{ padding: 0 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead style={{ backgroundColor: 'rgba(255,255,255,0.02)', borderBottom: '1px solid var(--bg-tertiary)' }}>
                         <tr>

@@ -28,12 +28,13 @@ const Layout = () => {
                     <Link to="/goals" className={`nav-item ${isActive('/goals')}`}><Target size={20}/> Goals</Link>
                 </nav>
                 <div className="sidebar-footer">
-                    <button onClick={handleLogout} className="btn-logout"><LogOut size={20}/> Logout</button>
+                    <button onClick={handleLogout} className="btn-logout"><LogOut size={20}/> <span className="logout-text">Logout</span></button>
                 </div>
             </aside>
             <main className="main-content">
                 <header className="topbar">
                     <h3>Welcome back!</h3>
+                    <button onClick={handleLogout} className="btn-logout mobile-logout" title="Logout"><LogOut size={20}/></button>
                 </header>
                 <div className="page-content">
                     <Outlet />

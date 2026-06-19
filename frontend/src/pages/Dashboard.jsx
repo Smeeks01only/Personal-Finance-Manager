@@ -70,7 +70,7 @@ const Dashboard = () => {
                 </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+            <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
                 <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column' }}>
                     <h3 style={{ margin: '0 0 1rem 0' }}>Income vs Expenses</h3>
                     <div style={{ flexGrow: 1 }}>

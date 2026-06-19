@@ -79,7 +79,7 @@ const Goals = () => {
 
             {showForm && (
                 <div className="card" style={{ marginBottom: '2rem' }}>
-                    <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', alignItems: 'flex-end' }}>
+                    <form onSubmit={handleSubmit} className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', alignItems: 'flex-end' }}>
                         <div className="input-group" style={{ marginBottom: 0 }}>
                             <label className="input-label">Goal Name</label>
                             <input type="text" className="input-field" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
@@ -92,7 +92,7 @@ const Goals = () => {
                             <label className="input-label">Deadline (Optional)</label>
                             <input type="date" className="input-field" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} />
                         </div>
-                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }} className="responsive-flex">
                             <button type="button" className="btn btn-secondary" onClick={() => setShowForm(false)}>Cancel</button>
                             <button type="submit" className="btn btn-primary">Save Goal</button>
                         </div>
