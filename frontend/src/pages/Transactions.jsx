@@ -138,7 +138,7 @@ const Transactions = () => {
 
             <div className="card table-responsive" style={{ padding: 0 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead style={{ backgroundColor: 'rgba(255,255,255,0.02)', borderBottom: '1px solid var(--bg-tertiary)' }}>
+                    <thead style={{ backgroundColor: 'var(--hover-bg)', borderBottom: '1px solid var(--bg-tertiary)' }}>
                         <tr>
                             <th style={{ padding: '1rem', textAlign: 'left', color: 'var(--text-secondary)' }}>Date</th>
                             <th style={{ padding: '1rem', textAlign: 'left', color: 'var(--text-secondary)' }}>Description</th>
