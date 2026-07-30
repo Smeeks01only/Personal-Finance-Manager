@@ -10,6 +10,10 @@ class CategorySerializer(serializers.ModelSerializer):
 class TransactionSerializer(serializers.ModelSerializer):
     category_name = serializers.ReadOnlyField(source='category.name')
     category_color = serializers.ReadOnlyField(source='category.color')
+    is_expense = serializers.SerializerMethodField()
+
+    def get_is_expense(self, obj):
+        return obj.category.is_expense if obj.category else True
 
     class Meta:
         model = Transaction

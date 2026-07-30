@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-import { Plus, Target, Trash2 } from 'lucide-react';
+import { Plus, Target, Trash2, Laptop, Shield, Plane, Car, Award, Home } from 'lucide-react';
+
+// CircularProgress removed in favor of linear progress matching mockup
 
 const Goals = () => {
     const [goals, setGoals] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
+    const [activeTab, setActiveTab] = useState('all');
     
     const [formData, setFormData] = useState({
         name: '',
@@ -60,25 +63,58 @@ const Goals = () => {
                 amount: amount,
                 date: new Date().toISOString().split('T')[0]
             });
-            fetchData(); // Refresh to get updated current_amount
+            fetchData();
         } catch (error) {
             console.error('Error adding contribution:', error);
         }
     };
 
-    if (loading) return <div>Loading goals...</div>;
+    if (loading) return (
+        <div className="loading-container">
+            <div className="spinner"></div>
+            Loading goals...
+        </div>
+    );
+
+    // Get goal status
+    const getStatus = (g) => {
+        const progress = parseFloat(g.current_amount) / parseFloat(g.target_amount);
+        if (progress >= 1) return 'completed';
+        if (progress > 0) return 'progress';
+        return 'not-started';
+    };
+
+    // Filter by tab
+    const filtered = goals.filter(g => {
+        if (activeTab === 'all') return true;
+        const status = getStatus(g);
+        if (activeTab === 'progress') return status === 'progress';
+        if (activeTab === 'completed') return status === 'completed';
+        return true;
+    });
+
+    const statusLabels = {
+        'completed': { text: 'Completed', class: 'badge-completed' },
+        'progress': { text: 'In Progress', class: 'badge-progress' },
+        'not-started': { text: 'Not Started', class: 'badge-not-started' }
+    };
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h1 style={{ margin: 0 }}>Savings Goals</h1>
+            {/* Page Header */}
+            <div className="page-header">
+                <div className="page-header-text">
+                    <h1>Goals</h1>
+                    <p>Set financial goals and achieve what matters most.</p>
+                </div>
                 <button className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
-                    <Plus size={18} style={{ marginRight: '0.5rem' }} /> Add Goal
+                    <Plus size={18} /> Add Goal
                 </button>
             </div>
 
+            {/* Add Goal Form */}
             {showForm && (
-                <div className="card" style={{ marginBottom: '2rem' }}>
+                <div className="card" style={{ marginBottom: '1.5rem' }}>
                     <form onSubmit={handleSubmit} className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', alignItems: 'flex-end' }}>
                         <div className="input-group" style={{ marginBottom: 0 }}>
                             <label className="input-label">Goal Name</label>
@@ -92,7 +128,7 @@ const Goals = () => {
                             <label className="input-label">Deadline (Optional)</label>
                             <input type="date" className="input-field" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} />
                         </div>
-                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }} className="responsive-flex">
+                        <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }} className="responsive-flex">
                             <button type="button" className="btn btn-secondary" onClick={() => setShowForm(false)}>Cancel</button>
                             <button type="submit" className="btn btn-primary">Save Goal</button>
                         </div>
@@ -100,42 +136,140 @@ const Goals = () => {
                 </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '1.5rem' }}>
-                {goals.length === 0 ? (
-                    <p style={{ color: 'var(--text-secondary)' }}>No savings goals set yet.</p>
-                ) : goals.map(g => {
-                    const progress = Math.min((parseFloat(g.current_amount) / parseFloat(g.target_amount)) * 100, 100);
-                    return (
-                        <div key={g.id} className="card" style={{ position: 'relative' }}>
-                            <button onClick={() => handleDelete(g.id)} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer' }}>
-                                <Trash2 size={16} />
-                            </button>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                                <div style={{ padding: '0.75rem', backgroundColor: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)', borderRadius: 'var(--radius-md)' }}>
-                                    <Target size={24} />
-                                </div>
-                                <div>
-                                    <h3 style={{ margin: 0 }}>{g.name}</h3>
-                                    {g.deadline && <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>By {g.deadline}</span>}
-                                </div>
-                            </div>
-                            
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
-                                <span style={{ color: 'var(--text-primary)', fontWeight: '500' }}>${parseFloat(g.current_amount).toFixed(2)}</span>
-                                <span style={{ color: 'var(--text-secondary)' }}>of ${parseFloat(g.target_amount).toFixed(2)}</span>
-                            </div>
-                            
-                            <div style={{ width: '100%', height: '10px', backgroundColor: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)', overflow: 'hidden', marginBottom: '1.5rem' }}>
-                                <div style={{ width: `${progress}%`, height: '100%', backgroundColor: 'var(--success)', transition: 'width 0.5s ease' }}></div>
-                            </div>
+            {/* Tab Bar */}
+            <div className="tab-bar">
+                <button className={`tab ${activeTab === 'all' ? 'active' : ''}`} onClick={() => setActiveTab('all')}>All Goals</button>
+                <button className={`tab ${activeTab === 'progress' ? 'active' : ''}`} onClick={() => setActiveTab('progress')}>In Progress</button>
+                <button className={`tab ${activeTab === 'completed' ? 'active' : ''}`} onClick={() => setActiveTab('completed')}>Completed</button>
+            </div>
 
-                            <form onSubmit={(e) => { e.preventDefault(); handleContribute(g.id, e.target.elements.amount.value); e.target.reset(); }} style={{ display: 'flex', gap: '0.5rem' }}>
-                                <input type="number" step="0.01" name="amount" className="input-field" placeholder="Add funds" style={{ flexGrow: 1, padding: '0.5rem' }} required />
-                                <button type="submit" className="btn btn-secondary" style={{ padding: '0.5rem 1rem' }}>Add</button>
-                            </form>
-                        </div>
-                    );
-                })}
+            {/* Goals Grid */}
+            {filtered.length === 0 ? (
+                <div className="empty-state">
+                    <p>No goals found. Click "+ Add Goal" to get started!</p>
+                </div>
+            ) : (
+                <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                    {filtered.map((g, index) => {
+                        const current = parseFloat(g.current_amount);
+                        const target = parseFloat(g.target_amount);
+                        const progress = Math.min((current / target) * 100, 100);
+                        const status = getStatus(g);
+                        
+                        // Custom badge styles to match mockup
+                        let badgeStyle = { bg: 'var(--bg-tertiary)', color: 'var(--text-secondary)' };
+                        if (status === 'progress') badgeStyle = { bg: '#e0f2fe', color: '#0284c7' }; // Light blue
+                        if (status === 'completed') badgeStyle = { bg: '#dcfce7', color: '#16a34a' }; // Light green
+                        
+                        const statusText = status === 'completed' ? 'Completed' : status === 'progress' ? 'In Progress' : 'Not Started';
+
+                        // Intelligent theme matching based on goal name
+                        const getGoalTheme = (name) => {
+                            const lowerName = name.toLowerCase();
+                            if (lowerName.includes('laptop') || lowerName.includes('pc') || lowerName.includes('mac') || lowerName.includes('computer')) {
+                                return { bg: '#e0e7ff', color: '#3b82f6', icon: <Laptop size={24} /> };
+                            }
+                            if (lowerName.includes('emergency') || lowerName.includes('save') || lowerName.includes('fund')) {
+                                return { bg: '#dcfce7', color: '#22c55e', icon: <Shield size={24} /> };
+                            }
+                            if (lowerName.includes('vacation') || lowerName.includes('trip') || lowerName.includes('travel') || lowerName.includes('holiday')) {
+                                return { bg: '#f3e8ff', color: '#a855f7', icon: <Plane size={24} /> };
+                            }
+                            if (lowerName.includes('car') || lowerName.includes('vehicle') || lowerName.includes('auto')) {
+                                return { bg: '#f1f5f9', color: '#64748b', icon: <Car size={24} /> };
+                            }
+                            if (lowerName.includes('house') || lowerName.includes('home') || lowerName.includes('rent')) {
+                                return { bg: '#fce7f3', color: '#ec4899', icon: <Home size={24} /> }; // Pink
+                            }
+                            // Default fallbacks using a stable hash so it doesn't change randomly
+                            const fallbacks = [
+                                { bg: '#ffedd5', color: '#f97316', icon: <Target size={24} /> },
+                                { bg: '#e0e7ff', color: '#3b82f6', icon: <Target size={24} /> },
+                                { bg: '#dcfce7', color: '#22c55e', icon: <Target size={24} /> },
+                                { bg: '#f3e8ff', color: '#a855f7', icon: <Target size={24} /> }
+                            ];
+                            let hash = 0;
+                            for (let i = 0; i < name.length; i++) hash += name.charCodeAt(i);
+                            return fallbacks[hash % fallbacks.length];
+                        };
+                        
+                        const theme = getGoalTheme(g.name);
+
+                        return (
+                            <div key={g.id} className="card" style={{ position: 'relative', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                {/* Delete button */}
+                                <button onClick={() => handleDelete(g.id)} style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', transition: 'color 0.15s' }}
+                                    onMouseEnter={e => e.currentTarget.style.color = 'var(--danger)'}
+                                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-tertiary)'}
+                                >
+                                    <Trash2 size={16} />
+                                </button>
+
+                                {/* Top row: icon + name */}
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', paddingRight: '2rem' }}>
+                                    <div style={{ width: 48, height: 48, borderRadius: 'var(--radius-md)', background: theme.bg, color: theme.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        {theme.icon}
+                                    </div>
+                                    <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)' }}>{g.name}</h3>
+                                </div>
+
+                                {/* Progress stats & bar */}
+                                <div>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '0.5rem' }}>
+                                        <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                                            ${current.toFixed(2)} / ${target.toFixed(2)}
+                                        </span>
+                                        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: theme.color }}>
+                                            {Math.round(progress)}%
+                                        </span>
+                                    </div>
+                                    <div className="progress-bar" style={{ height: '6px', background: 'var(--bg-tertiary)' }}>
+                                        <div className="progress-fill" style={{ width: `${progress}%`, backgroundColor: theme.color }}></div>
+                                    </div>
+                                </div>
+
+                                {/* Bottom row: deadline + status */}
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                                        Target: {g.deadline ? new Date(g.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'No deadline'}
+                                    </span>
+                                    <span style={{ 
+                                        padding: '0.2rem 0.6rem', 
+                                        borderRadius: 'var(--radius-full)', 
+                                        backgroundColor: badgeStyle.bg, 
+                                        color: badgeStyle.color, 
+                                        fontSize: '0.75rem', 
+                                        fontWeight: 600 
+                                    }}>
+                                        {statusText}
+                                    </span>
+                                </div>
+
+                                {/* Contribute form (kept for functionality, separated at bottom) */}
+                                {status !== 'completed' && (
+                                    <form onSubmit={(e) => { e.preventDefault(); handleContribute(g.id, e.target.elements.amount.value); e.target.reset(); }} style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
+                                        <input type="number" step="0.01" name="amount" className="input-field" placeholder="Add funds" style={{ flexGrow: 1, padding: '0.5rem 0.75rem', fontSize: '0.85rem' }} required />
+                                        <button type="submit" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>Add</button>
+                                    </form>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+
+            {/* Motivational Footer */}
+            <div className="card" style={{ background: '#f5f3ff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem 2rem', marginTop: '2rem', border: 'none' }}>
+                <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                        <Award size={20} color="#8b5cf6" />
+                        <span style={{ color: '#8b5cf6', fontWeight: 600, fontSize: '1rem' }}>Stay Consistent</span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Small steps today lead to big achievements tomorrow. Keep saving!</p>
+                </div>
+                <div style={{ fontSize: '2.5rem' }}>
+                    🎯
+                </div>
             </div>
         </div>
     );
