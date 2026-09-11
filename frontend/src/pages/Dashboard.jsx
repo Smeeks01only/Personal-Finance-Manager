@@ -162,7 +162,7 @@ const Dashboard = () => {
                             <option>This Year</option>
                         </select>
                     </div>
-                    <div style={{ flexGrow: 1 }}>
+                    <div style={{ flexGrow: 1, minHeight: 0, minWidth: 0, width: '100%' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={chartData} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
                                 <XAxis 
@@ -207,8 +207,8 @@ const Dashboard = () => {
                     <h3 style={{ margin: '0 0 1rem 0', fontSize: '1rem' }}>Expense Breakdown</h3>
                     <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                         {pieData.length > 0 ? (
-                            <div className="donut-container" style={{ display: 'flex', width: '100%', alignItems: 'center', gap: '1rem', flexGrow: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
-                                <div style={{ flex: '1 1 200px', maxWidth: '280px', position: 'relative' }}>
+                            <div className="donut-container" style={{ display: 'flex', width: '100%', alignItems: 'center', gap: '1rem', flexGrow: 1, flexWrap: 'wrap', justifyContent: 'center', minHeight: 0, minWidth: 0 }}>
+                                <div style={{ flex: '1 1 200px', maxWidth: '280px', position: 'relative', minHeight: 0, minWidth: 0 }}>
                                     <ResponsiveContainer width="100%" height={250}>
                                         <PieChart>
                                             <Pie 
