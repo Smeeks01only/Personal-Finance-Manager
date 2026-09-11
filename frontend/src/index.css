@@ -594,6 +594,13 @@ a:hover {
   border-top-color: var(--accent-primary);
 }
 
+/* ===== GRIDS ===== */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
   .stat-cards {

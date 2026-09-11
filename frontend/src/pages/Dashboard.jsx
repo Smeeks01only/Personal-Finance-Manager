@@ -151,7 +151,7 @@ const Dashboard = () => {
             </div>
 
             {/* Charts Row */}
-            <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+            <div className="responsive-grid">
                 {/* Income vs Expenses Bar Chart */}
                 <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
@@ -207,8 +207,8 @@ const Dashboard = () => {
                     <h3 style={{ margin: '0 0 1rem 0', fontSize: '1rem' }}>Expense Breakdown</h3>
                     <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                         {pieData.length > 0 ? (
-                            <div style={{ display: 'flex', width: '100%', alignItems: 'center', gap: '1rem', flexGrow: 1 }}>
-                                <div style={{ flex: '0 0 55%', position: 'relative' }}>
+                            <div className="donut-container" style={{ display: 'flex', width: '100%', alignItems: 'center', gap: '1rem', flexGrow: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
+                                <div style={{ flex: '1 1 200px', maxWidth: '280px', position: 'relative' }}>
                                     <ResponsiveContainer width="100%" height={250}>
                                         <PieChart>
                                             <Pie 
@@ -248,7 +248,7 @@ const Dashboard = () => {
                                 </div>
 
                                 {/* Legend */}
-                                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                <div className="donut-legend" style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: '0.6rem', minWidth: '200px' }}>
                                     {pieData.map((item, index) => {
                                         const percentage = ((item.value / totalExpenseValue) * 100).toFixed(0);
                                         return (
