@@ -64,6 +64,7 @@ export default function MainNavigator() {
                 header: () => <CustomHeader navigation={navigation} />,
                 tabBarActiveTintColor: theme.colors.accentPrimary,
                 tabBarInactiveTintColor: theme.colors.textSecondary,
+                tabBarActiveBackgroundColor: 'transparent',
                 tabBarStyle: {
                     backgroundColor: theme.colors.bgSecondary,
                     borderTopColor: theme.colors.borderColor,

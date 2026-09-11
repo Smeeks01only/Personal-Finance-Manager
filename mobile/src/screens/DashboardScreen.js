@@ -117,8 +117,8 @@ function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
 
 // ─── Custom Donut Chart ─────────────────────────────────────
 function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
-    const size = 160;
-    const strokeWidth = 28;
+    const size = 130;
+    const strokeWidth = 24;
     const radius = (size - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
     const center = size / 2;
@@ -153,7 +153,7 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
         <View>
             <View style={ds.donutRow}>
                 {/* Donut SVG */}
-                <View style={ds.donutWrap}>
+                <View style={[ds.donutWrap, { width: size, height: size }]}>
                     <Svg width={size} height={size}>
                         {/* Background circle */}
                         <Circle
@@ -194,8 +194,8 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
                     {segments.map((seg, i) => (
                         <View key={i} style={ds.catRow}>
                             <View style={[ds.catDot, { backgroundColor: seg.color }]} />
-                            <View style={{ flex: 1 }}>
-                                <Text style={ds.catName}>{seg.category__name}</Text>
+                            <View style={{ flex: 1, flexShrink: 1 }}>
+                                <Text style={ds.catName} numberOfLines={2}>{seg.category__name}</Text>
                                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                                     <Text style={ds.catAmount}>{formatCurrency(seg.total)}</Text>
                                     <Text style={ds.catPercent}>{seg.percentage}%</Text>
