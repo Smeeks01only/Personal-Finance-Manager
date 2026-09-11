@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'https://personal-finance-manager-g532.onrender.com/api/';
+const API_URL = 'https://personal-finance-manager-1-4ohh.onrender.com/api/';
 
 const api = axios.create({
     baseURL: API_URL,
