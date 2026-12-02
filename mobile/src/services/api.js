@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 
 // Force LAN IP for all devices (physical iOS & Android)
 const getBaseUrl = () => {
-    return 'http://192.168.1.101:8000/api/';
+    return 'http://192.168.1.100:8000/api/';
 };
 
 const api = axios.create({

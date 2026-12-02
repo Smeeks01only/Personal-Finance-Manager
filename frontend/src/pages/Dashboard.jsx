@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import { CHART_PALETTE, COLORS } from '../theme/colors';
 import { Wallet, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight, ArrowRight } from 'lucide-react';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
+const COLORS_PALETTE = CHART_PALETTE;
 
 const Dashboard = () => {
     const [summary, setSummary] = useState(null);
@@ -183,20 +184,20 @@ const Dashboard = () => {
                                 <Tooltip 
                                     cursor={{ fill: 'var(--bg-tertiary)', opacity: 0.4 }}
                                     contentStyle={{ 
-                                        backgroundColor: '#ffffff', 
-                                        border: '1px solid var(--border-color)', 
+                                        backgroundColor: COLORS.bgCard, 
+                                        border: `1px solid ${COLORS.borderColor}`, 
                                         borderRadius: '8px',
-                                        color: 'var(--text-primary)',
+                                        color: COLORS.textPrimary,
                                         fontSize: '0.85rem',
-                                        boxShadow: 'var(--shadow-md)'
+                                        boxShadow: COLORS.shadowMd
                                     }} 
                                 />
                                 <Legend 
                                     iconType="circle" 
                                     wrapperStyle={{ fontSize: '0.85rem', paddingTop: '20px', color: 'var(--text-secondary)' }} 
                                 />
-                                <Bar dataKey="Income" fill="#10b981" radius={[4, 4, 0, 0]} barSize={10} />
-                                <Bar dataKey="Expenses" fill="#ef4444" radius={[4, 4, 0, 0]} barSize={10} />
+                                <Bar dataKey="Income" fill={COLORS.success} radius={[4, 4, 0, 0]} barSize={10} />
+                                <Bar dataKey="Expenses" fill={COLORS.danger} radius={[4, 4, 0, 0]} barSize={10} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
@@ -222,17 +223,17 @@ const Dashboard = () => {
                                                 stroke="none"
                                             >
                                                 {pieData.map((entry, index) => (
-                                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                                    <Cell key={`cell-${index}`} fill={COLORS_PALETTE[index % COLORS_PALETTE.length]} />
                                                 ))}
                                             </Pie>
                                             <Tooltip 
                                                 contentStyle={{ 
-                                                    backgroundColor: '#ffffff', 
-                                                    border: '1px solid #e2e8f0', 
+                                                    backgroundColor: COLORS.bgCard, 
+                                                    border: `1px solid ${COLORS.borderColor}`, 
                                                     borderRadius: '8px',
-                                                    color: '#0f172a',
+                                                    color: COLORS.textPrimary,
                                                     fontSize: '0.85rem',
-                                                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                                                    boxShadow: COLORS.shadowMd
                                                 }} 
                                             />
                                         </PieChart>

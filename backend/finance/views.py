@@ -60,7 +60,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
         def calc_change(current, prev):
             if prev == 0:
                 return 100.0 if current > 0 else 0.0
-            return ((current - float(prev)) / float(prev)) * 100
+            return ((float(current) - float(prev)) / float(prev)) * 100
 
         income_change = calc_change(monthly_income, prev_monthly_income)
         expense_change = calc_change(monthly_expenses, prev_monthly_expenses)

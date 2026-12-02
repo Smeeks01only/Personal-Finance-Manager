@@ -121,7 +121,7 @@ export default function TransactionsScreen({ route }) {
         try {
             const payload = {
                 name: newCatName,
-                color: '#3b82f6',
+                color: theme.colors.accentPrimary,
                 is_expense: newCatIsExpense
             };
             const res = await api.post('finance/categories/', payload);
@@ -178,7 +178,7 @@ export default function TransactionsScreen({ route }) {
             <View style={styles.header}>
                 <Text style={styles.title}>Transactions</Text>
                 <TouchableOpacity onPress={openCreate} style={styles.btnPrimary}>
-                    <Plus size={16} color="#fff" />
+                    <Plus size={16} color={theme.colors.textOnAccent} />
                     <Text style={styles.btnPrimaryText}> Add</Text>
                 </TouchableOpacity>
             </View>
@@ -270,13 +270,13 @@ export default function TransactionsScreen({ route }) {
                                 style={[styles.typeToggleBtn, newCatIsExpense && styles.typeToggleActiveExp]}
                                 onPress={() => setNewCatIsExpense(true)}
                             >
-                                <Text style={[styles.typeToggleText, newCatIsExpense && {color: '#fff'}]}>Expense</Text>
+                                <Text style={[styles.typeToggleText, newCatIsExpense && {color: theme.colors.textOnAccent}]}>Expense</Text>
                             </TouchableOpacity>
                             <TouchableOpacity 
                                 style={[styles.typeToggleBtn, !newCatIsExpense && styles.typeToggleActiveInc]}
                                 onPress={() => setNewCatIsExpense(false)}
                             >
-                                <Text style={[styles.typeToggleText, !newCatIsExpense && {color: '#fff'}]}>Income</Text>
+                                <Text style={[styles.typeToggleText, !newCatIsExpense && {color: theme.colors.textOnAccent}]}>Income</Text>
                             </TouchableOpacity>
                         </View>
 
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 20 },
     title: { fontSize: 24, fontWeight: 'bold', color: theme.colors.textPrimary },
     btnPrimary: { flexDirection: 'row', backgroundColor: theme.colors.accentPrimary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: theme.radius.md, alignItems: 'center' },
-    btnPrimaryText: { color: '#fff', fontWeight: '600' },
+    btnPrimaryText: { color: theme.colors.textOnAccent, fontWeight: '600' },
     
     filterContainer: { flexDirection: 'row', backgroundColor: theme.colors.bgCard, borderRadius: theme.radius.md, padding: 4, marginBottom: 16, ...theme.shadows.sm },
     filterBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: theme.radius.sm },
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
     amount: { fontSize: 16, fontWeight: 'bold' },
     
     // Modal
-    modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
+    modalOverlay: { flex: 1, backgroundColor: theme.colors.modalOverlay, justifyContent: 'flex-end' },
     modalContent: { backgroundColor: theme.colors.bgCard, borderTopLeftRadius: theme.radius.lg, borderTopRightRadius: theme.radius.lg, padding: 24 },
     modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
     modalTitle: { fontSize: 18, fontWeight: 'bold', color: theme.colors.textPrimary },

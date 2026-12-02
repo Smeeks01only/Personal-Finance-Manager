@@ -34,11 +34,11 @@ function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
             {/* Legend row */}
             <View style={cs.legendRow}>
                 <View style={cs.legendItem}>
-                    <View style={[cs.legendDot, { backgroundColor: '#10b981' }]} />
+                    <View style={[cs.legendDot, { backgroundColor: theme.colors.success }]} />
                     <Text style={cs.legendText}>Income</Text>
                 </View>
                 <View style={cs.legendItem}>
-                    <View style={[cs.legendDot, { backgroundColor: '#ef4444' }]} />
+                    <View style={[cs.legendDot, { backgroundColor: theme.colors.danger }]} />
                     <Text style={cs.legendText}>Expenses</Text>
                 </View>
             </View>
@@ -74,13 +74,13 @@ function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
                                         <View style={{ height: totalH }}>
                                             {/* Expense on top (red) */}
                                             {d.expense > 0 && (
-                                                <View style={[cs.barSegment, { height: expenseH, backgroundColor: '#ef4444', borderTopLeftRadius: 4, borderTopRightRadius: 4 }]}>
+                                                <View style={[cs.barSegment, { height: expenseH, backgroundColor: theme.colors.danger, borderTopLeftRadius: 4, borderTopRightRadius: 4 }]}>
                                                     <Text style={cs.barLabel}>{formatCurrency(d.expense)}</Text>
                                                 </View>
                                             )}
                                             {/* Income on bottom (green) */}
                                             {d.income > 0 && (
-                                                <View style={[cs.barSegment, { height: incomeH, backgroundColor: '#10b981', borderBottomLeftRadius: 4, borderBottomRightRadius: 4, borderTopLeftRadius: d.expense > 0 ? 0 : 4, borderTopRightRadius: d.expense > 0 ? 0 : 4 }]}>
+                                                <View style={[cs.barSegment, { height: incomeH, backgroundColor: theme.colors.success, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, borderTopLeftRadius: d.expense > 0 ? 0 : 4, borderTopRightRadius: d.expense > 0 ? 0 : 4 }]}>
                                                     <Text style={cs.barLabel}>{formatCurrency(d.income)}</Text>
                                                 </View>
                                             )}
@@ -97,18 +97,18 @@ function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
             {/* Summary card */}
             <View style={cs.summaryCard}>
                 <View style={cs.summaryRow}>
-                    <View style={[cs.legendDot, { backgroundColor: '#10b981' }]} />
+                    <View style={[cs.legendDot, { backgroundColor: theme.colors.success }]} />
                     <Text style={cs.summaryLabel}>Income</Text>
                     <Text style={cs.summaryVal}>{formatCurrency(totalIncome)}</Text>
                 </View>
                 <View style={cs.summaryRow}>
-                    <View style={[cs.legendDot, { backgroundColor: '#ef4444' }]} />
+                    <View style={[cs.legendDot, { backgroundColor: theme.colors.danger }]} />
                     <Text style={cs.summaryLabel}>Expenses</Text>
                     <Text style={cs.summaryVal}>{formatCurrency(totalExpenses)}</Text>
                 </View>
-                <View style={[cs.summaryRow, { borderTopWidth: 1, borderTopColor: '#e2e8f0', paddingTop: 8, marginTop: 4 }]}>
+                <View style={[cs.summaryRow, { borderTopWidth: 1, borderTopColor: theme.colors.borderColor, paddingTop: 8, marginTop: 4 }]}>
                     <Text style={[cs.summaryLabel, { fontWeight: '700' }]}>Net</Text>
-                    <Text style={[cs.summaryVal, { color: net >= 0 ? '#10b981' : '#ef4444', fontWeight: '700' }]}>{formatCurrency(net)}</Text>
+                    <Text style={[cs.summaryVal, { color: net >= 0 ? theme.colors.success : theme.colors.danger, fontWeight: '700' }]}>{formatCurrency(net)}</Text>
                 </View>
             </View>
         </View>
@@ -123,7 +123,7 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
     const circumference = 2 * Math.PI * radius;
     const center = size / 2;
     
-    const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+    const colors = theme.colors.chartPalette;
     
     // Calculate segments
     let accumulatedOffset = 0;
@@ -160,7 +160,7 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
                             cx={center}
                             cy={center}
                             r={radius}
-                            stroke="#e2e8f0"
+                            stroke={theme.colors.borderColor}
                             strokeWidth={strokeWidth}
                             fill="none"
                         />
@@ -210,7 +210,7 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
             {topCategory && (
                 <View style={ds.topCatCard}>
                     <View style={ds.topCatIcon}>
-                        <TrendingUp size={16} color="#3b82f6" />
+                        <TrendingUp size={16} color={theme.colors.accentPrimary} />
                     </View>
                     <View>
                         <Text style={ds.topCatLabel}>Top Category</Text>
@@ -435,17 +435,17 @@ const cs = StyleSheet.create({
     yLabel: { fontSize: 10, color: theme.colors.textTertiary },
     
     gridArea: { flex: 1, position: 'relative' },
-    gridLine: { position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: '#f1f5f9' },
+    gridLine: { position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: theme.colors.bgTertiary },
     barsRow: { flex: 1, flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'flex-end', paddingBottom: 24, height: '100%' },
     barGroup: { alignItems: 'center' },
     barStack: { justifyContent: 'flex-end', width: 40 },
     barSegment: { justifyContent: 'center', alignItems: 'center', minHeight: 20 },
-    barLabel: { color: '#fff', fontSize: 10, fontWeight: '700' },
+    barLabel: { color: theme.colors.textOnAccent, fontSize: 10, fontWeight: '700' },
     xLabel: { fontSize: 11, color: theme.colors.textSecondary, marginTop: 6 },
     
     summaryCard: { 
-        backgroundColor: '#f8fafc', borderRadius: 10, padding: 14, 
-        borderWidth: 1, borderColor: '#e2e8f0' 
+        backgroundColor: theme.colors.bgPrimary, borderRadius: 10, padding: 14, 
+        borderWidth: 1, borderColor: theme.colors.borderColor 
     },
     summaryRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6, gap: 8 },
     summaryLabel: { flex: 1, fontSize: 13, color: theme.colors.textSecondary },
@@ -469,8 +469,8 @@ const ds = StyleSheet.create({
     
     topCatCard: { 
         flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 20,
-        backgroundColor: '#f8fafc', borderRadius: 10, padding: 12,
-        borderWidth: 1, borderColor: '#e2e8f0'
+        backgroundColor: theme.colors.bgPrimary, borderRadius: 10, padding: 12,
+        borderWidth: 1, borderColor: theme.colors.borderColor
     },
     topCatIcon: { width: 32, height: 32, borderRadius: 8, backgroundColor: theme.colors.infoBg, justifyContent: 'center', alignItems: 'center' },
     topCatLabel: { fontSize: 10, color: theme.colors.textTertiary },
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     viewDetailsText: {
         fontSize: 12,
         fontWeight: '700',
-        color: '#3b82f6',
+        color: theme.colors.accentPrimary,
     },
     chartContainer: {
         backgroundColor: theme.colors.bgCard,

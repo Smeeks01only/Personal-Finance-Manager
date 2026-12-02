@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import { DEFAULT_CATEGORY_COLOR } from '../theme/colors';
 import { Plus, Trash2, ChevronLeft, ChevronRight, MoreVertical, Filter, Calendar } from 'lucide-react';
 
 const ITEMS_PER_PAGE = 8;
@@ -25,7 +26,7 @@ const Transactions = () => {
     });
     const [catFormData, setCatFormData] = useState({
         name: '',
-        color: '#3b82f6',
+        color: DEFAULT_CATEGORY_COLOR,
         is_expense: true
     });
 
@@ -98,7 +99,7 @@ const Transactions = () => {
             setCategories([...categories, res.data]);
             setFormData({ ...formData, category: res.data.id });
             setShowCategoryForm(false);
-            setCatFormData({ name: '', color: '#3b82f6', is_expense: true });
+            setCatFormData({ name: '', color: DEFAULT_CATEGORY_COLOR, is_expense: true });
         } catch (error) {
             console.error('Error saving category:', error);
         }

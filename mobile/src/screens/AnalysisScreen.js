@@ -28,7 +28,7 @@ function TrendChart({ data }) {
                 {[0, 1, 2, 3, 4].map(i => {
                     const y = (i / 4) * barAreaHeight;
                     return (
-                        <Line key={i} x1={0} y1={y} x2={chartWidth} y2={y} stroke="#e2e8f0" strokeWidth={1} />
+                        <Line key={i} x1={0} y1={y} x2={chartWidth} y2={y} stroke={theme.colors.borderColor} strokeWidth={1} />
                     );
                 })}
 
@@ -46,7 +46,7 @@ function TrendChart({ data }) {
                                 y={barAreaHeight - incomeH}
                                 width={barWidth}
                                 height={incomeH}
-                                fill="#10b981"
+                                fill={theme.colors.success}
                                 rx={4}
                             />
                             {/* Expense bar */}
@@ -55,7 +55,7 @@ function TrendChart({ data }) {
                                 y={barAreaHeight - expenseH}
                                 width={barWidth}
                                 height={expenseH}
-                                fill="#ef4444"
+                                fill={theme.colors.danger}
                                 rx={4}
                             />
                             {/* Label */}
@@ -76,11 +76,11 @@ function TrendChart({ data }) {
             {/* Legend */}
             <View style={tc.legendRow}>
                 <View style={tc.legendItem}>
-                    <View style={[tc.legendDot, { backgroundColor: '#10b981' }]} />
+                    <View style={[tc.legendDot, { backgroundColor: theme.colors.success }]} />
                     <Text style={tc.legendText}>Income</Text>
                 </View>
                 <View style={tc.legendItem}>
-                    <View style={[tc.legendDot, { backgroundColor: '#ef4444' }]} />
+                    <View style={[tc.legendDot, { backgroundColor: theme.colors.danger }]} />
                     <Text style={tc.legendText}>Expenses</Text>
                 </View>
             </View>
@@ -241,7 +241,7 @@ export default function AnalysisScreen() {
                     data.top_income_categories.map((cat, i) => {
                         const maxCatTotal = data.top_income_categories[0]?.total || 1;
                         const pct = (parseFloat(cat.total) / parseFloat(maxCatTotal)) * 100;
-                        const colors = ['#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5'];
+                        const colors = theme.colors.incomePalette;
                         const color = colors[i % colors.length];
                         return (
                             <View key={i} style={styles.catRow}>
@@ -268,7 +268,7 @@ export default function AnalysisScreen() {
                     data.top_categories.map((cat, i) => {
                         const maxCatTotal = data.top_categories[0]?.total || 1;
                         const pct = (parseFloat(cat.total) / parseFloat(maxCatTotal)) * 100;
-                        const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+                        const colors = theme.colors.chartPalette;
                         const color = colors[i % colors.length];
                         return (
                             <View key={i} style={styles.catRow}>
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingBottom: 10,
         borderBottomWidth: 1,
-        borderBottomColor: '#e2e8f0',
+        borderBottomColor: theme.colors.borderColor,
         marginBottom: 4,
     },
     compColLabel: {
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingVertical: 10,
         borderBottomWidth: 1,
-        borderBottomColor: '#f1f5f9',
+        borderBottomColor: theme.colors.bgTertiary,
     },
     compRowLabel: {
         flex: 1,
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
     },
     catBarBg: {
         height: 6,
-        backgroundColor: '#f1f5f9',
+        backgroundColor: theme.colors.bgTertiary,
         borderRadius: 3,
         overflow: 'hidden',
     },

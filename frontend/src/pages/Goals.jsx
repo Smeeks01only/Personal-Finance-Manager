@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import { COLORS, GOAL_ICON_PALETTES, GOAL_STATUS_STYLES } from '../theme/colors';
 import { Plus, Target, Trash2, Laptop, Shield, Plane, Car, Award, Home } from 'lucide-react';
 
 // CircularProgress removed in favor of linear progress matching mockup
@@ -157,9 +158,9 @@ const Goals = () => {
                         const status = getStatus(g);
                         
                         // Custom badge styles to match mockup
-                        let badgeStyle = { bg: 'var(--bg-tertiary)', color: 'var(--text-secondary)' };
-                        if (status === 'progress') badgeStyle = { bg: '#e0f2fe', color: '#0284c7' }; // Light blue
-                        if (status === 'completed') badgeStyle = { bg: '#dcfce7', color: '#16a34a' }; // Light green
+                        let badgeStyle = GOAL_STATUS_STYLES.default;
+                        if (status === 'progress') badgeStyle = GOAL_STATUS_STYLES.progress;
+                        if (status === 'completed') badgeStyle = GOAL_STATUS_STYLES.completed;
                         
                         const statusText = status === 'completed' ? 'Completed' : status === 'progress' ? 'In Progress' : 'Not Started';
 
@@ -167,27 +168,25 @@ const Goals = () => {
                         const getGoalTheme = (name) => {
                             const lowerName = name.toLowerCase();
                             if (lowerName.includes('laptop') || lowerName.includes('pc') || lowerName.includes('mac') || lowerName.includes('computer')) {
-                                return { bg: '#e0e7ff', color: '#3b82f6', icon: <Laptop size={24} /> };
+                                return { ...GOAL_ICON_PALETTES.laptop, icon: <Laptop size={24} /> };
                             }
                             if (lowerName.includes('emergency') || lowerName.includes('save') || lowerName.includes('fund')) {
-                                return { bg: '#dcfce7', color: '#22c55e', icon: <Shield size={24} /> };
+                                return { ...GOAL_ICON_PALETTES.emergency, icon: <Shield size={24} /> };
                             }
                             if (lowerName.includes('vacation') || lowerName.includes('trip') || lowerName.includes('travel') || lowerName.includes('holiday')) {
-                                return { bg: '#f3e8ff', color: '#a855f7', icon: <Plane size={24} /> };
+                                return { ...GOAL_ICON_PALETTES.travel, icon: <Plane size={24} /> };
                             }
                             if (lowerName.includes('car') || lowerName.includes('vehicle') || lowerName.includes('auto')) {
-                                return { bg: '#f1f5f9', color: '#64748b', icon: <Car size={24} /> };
+                                return { ...GOAL_ICON_PALETTES.car, icon: <Car size={24} /> };
                             }
                             if (lowerName.includes('house') || lowerName.includes('home') || lowerName.includes('rent')) {
-                                return { bg: '#fce7f3', color: '#ec4899', icon: <Home size={24} /> }; // Pink
+                                return { ...GOAL_ICON_PALETTES.home, icon: <Home size={24} /> };
                             }
                             // Default fallbacks using a stable hash so it doesn't change randomly
-                            const fallbacks = [
-                                { bg: '#ffedd5', color: '#f97316', icon: <Target size={24} /> },
-                                { bg: '#e0e7ff', color: '#3b82f6', icon: <Target size={24} /> },
-                                { bg: '#dcfce7', color: '#22c55e', icon: <Target size={24} /> },
-                                { bg: '#f3e8ff', color: '#a855f7', icon: <Target size={24} /> }
-                            ];
+                            const fallbacks = GOAL_ICON_PALETTES.fallbacks.map((p) => ({
+                                ...p,
+                                icon: <Target size={24} />,
+                            }));
                             let hash = 0;
                             for (let i = 0; i < name.length; i++) hash += name.charCodeAt(i);
                             return fallbacks[hash % fallbacks.length];
@@ -259,11 +258,11 @@ const Goals = () => {
             )}
 
             {/* Motivational Footer */}
-            <div className="card" style={{ background: '#f5f3ff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem 2rem', marginTop: '2rem', border: 'none' }}>
+            <div className="card" style={{ background: COLORS.goalBannerBg, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem 2rem', marginTop: '2rem', border: 'none' }}>
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <Award size={20} color="#8b5cf6" />
-                        <span style={{ color: '#8b5cf6', fontWeight: 600, fontSize: '1rem' }}>Stay Consistent</span>
+                        <Award size={20} color={COLORS.accentSecondary} />
+                        <span style={{ color: COLORS.accentSecondary, fontWeight: 600, fontSize: '1rem' }}>Stay Consistent</span>
                     </div>
                     <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Small steps today lead to big achievements tomorrow. Keep saving!</p>
                 </div>

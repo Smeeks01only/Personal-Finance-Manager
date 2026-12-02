@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     btnText: {
-        color: '#fff',
+        color: theme.colors.textOnAccent,
         fontWeight: '600',
         fontSize: 14,
     },

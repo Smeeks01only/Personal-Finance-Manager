@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import { CATEGORY_BADGE_STYLES, COLORS, DEFAULT_CATEGORY_COLOR } from '../theme/colors';
 import { Plus, Trash2, Lightbulb, Home, Utensils, Car, Film, Zap, ShoppingBag, HeartPulse, GraduationCap, DollarSign, Wallet } from 'lucide-react';
 
 const Budgets = () => {
@@ -17,7 +18,7 @@ const Budgets = () => {
     });
     const [catFormData, setCatFormData] = useState({
         name: '',
-        color: '#3b82f6',
+        color: DEFAULT_CATEGORY_COLOR,
         is_expense: true
     });
 
@@ -69,7 +70,7 @@ const Budgets = () => {
             setCategories([...categories, res.data]);
             setFormData({ ...formData, category: res.data.id });
             setShowCategoryForm(false);
-            setCatFormData({ name: '', color: '#3b82f6', is_expense: true });
+            setCatFormData({ name: '', color: DEFAULT_CATEGORY_COLOR, is_expense: true });
         } catch (error) {
             console.error('Error saving category:', error);
         }
@@ -169,14 +170,7 @@ const Budgets = () => {
                             const limit = parseFloat(b.amount);
                             const percentage = Math.min(Math.round((spent / limit) * 100), 100);
                             
-                            const colors = [
-                                { bg: '#fee2e2', color: '#ef4444' }, // Red (Housing)
-                                { bg: '#ffedd5', color: '#f97316' }, // Orange (Food)
-                                { bg: '#e0e7ff', color: '#3b82f6' }, // Blue (Transport)
-                                { bg: '#fce7f3', color: '#ec4899' }, // Pink (Entertainment)
-                                { bg: '#f3e8ff', color: '#a855f7' }  // Purple (Utilities)
-                            ];
-                            const theme = colors[index % colors.length];
+                            const theme = CATEGORY_BADGE_STYLES[index % CATEGORY_BADGE_STYLES.length];
 
                             return (
                                 <div key={b.id} style={{ padding: '1.25rem 1.5rem', borderBottom: index === budgets.length - 1 ? 'none' : '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
@@ -240,8 +234,8 @@ const Budgets = () => {
                         {/* Tip Card */}
                         <div className="card" style={{ display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                                <span style={{ color: '#0ea5e9', fontWeight: 600, fontSize: '1rem' }}>Tip</span>
-                                <Lightbulb size={18} color="#f59e0b" fill="#f59e0b" opacity={0.8} />
+                                <span style={{ color: COLORS.tipAccent, fontWeight: 600, fontSize: '1rem' }}>Tip</span>
+                                <Lightbulb size={18} color={COLORS.warning} fill={COLORS.warning} opacity={0.8} />
                             </div>
                             <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600, lineHeight: 1.5, paddingRight: '2rem' }}>
                                 {remaining > 0 

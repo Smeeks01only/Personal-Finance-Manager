@@ -109,7 +109,7 @@ const Profile = () => {
 
                         <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'flex-end' }}>
                             <button type="submit" className="btn btn-primary" disabled={saving}>
-                                {saving ? <><div className="spinner" style={{ width: 14, height: 14, borderWidth: 2, marginRight: 0, borderTopColor: 'white', borderColor: 'rgba(255,255,255,0.3)' }}></div> Saving...</> : <><Save size={18} /> Save Changes</>}
+                                {saving ? <><div className="spinner" style={{ width: 14, height: 14, borderWidth: 2, marginRight: 0, borderTopColor: 'var(--text-on-accent)', borderColor: 'var(--spinner-track)' }}></div> Saving...</> : <><Save size={18} /> Save Changes</>}
                             </button>
                         </div>
                     </form>

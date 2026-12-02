@@ -27,6 +27,35 @@
   --info: #3b82f6;
   --info-bg: rgba(59, 130, 246, 0.1);
 
+  --text-on-accent: #ffffff;
+  --tip-accent: #0ea5e9;
+  --goal-banner-bg: #f5f3ff;
+  --spinner-track: rgba(255, 255, 255, 0.3);
+
+  /* Sidebar */
+  --sidebar-bg: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-text: #94a3b8;
+  --sidebar-text-active: #f8fafc;
+  --sidebar-text-brand: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.05);
+
+  /* Category & Status Badges */
+  --badge-red-bg: #fee2e2;
+  --badge-red-text: #ef4444;
+  --badge-orange-bg: #ffedd5;
+  --badge-orange-text: #f97316;
+  --badge-blue-bg: #e0e7ff;
+  --badge-blue-text: #3b82f6;
+  --badge-pink-bg: #fce7f3;
+  --badge-pink-text: #ec4899;
+  --badge-purple-bg: #f3e8ff;
+  --badge-purple-text: #a855f7;
+  --badge-sky-bg: #e0f2fe;
+  --badge-sky-text: #0284c7;
+  --badge-green-bg: #dcfce7;
+  --badge-green-text: #16a34a;
+
   /* Typography */
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
   
@@ -46,6 +75,32 @@
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 300ms ease;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #171717;
+  --bg-card: #0f0f0f;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+
+  --border-color: #262626;
+  --hover-bg: #171717;
+
+  --sidebar-bg: #000000;
+  --sidebar-border: #1f1f1f;
+  --goal-banner-bg: #1a102e;
+
+  --badge-red-bg: rgba(239, 68, 68, 0.15);
+  --badge-orange-bg: rgba(249, 115, 22, 0.15);
+  --badge-blue-bg: rgba(59, 130, 246, 0.15);
+  --badge-pink-bg: rgba(236, 72, 153, 0.15);
+  --badge-purple-bg: rgba(168, 85, 247, 0.15);
+  --badge-sky-bg: rgba(14, 165, 233, 0.15);
+  --badge-green-bg: rgba(34, 197, 94, 0.15);
 }
 
 html, body, #root {

@@ -215,10 +215,10 @@ export default function ProfileScreen({ navigation }) {
 
                 <TouchableOpacity style={styles.btnPrimary} onPress={handleSave} disabled={saving}>
                     {saving ? (
-                        <ActivityIndicator color="#fff" />
+                        <ActivityIndicator color={theme.colors.textOnAccent} />
                     ) : (
                         <>
-                            <Save size={16} color="#fff" />
+                            <Save size={16} color={theme.colors.textOnAccent} />
                             <Text style={styles.btnPrimaryText}>Save Changes</Text>
                         </>
                     )}
@@ -269,9 +269,9 @@ const styles = StyleSheet.create({
     headerTextContainer: { flex: 1 },
     title: { fontSize: 28, fontWeight: '800', color: theme.colors.textPrimary, marginBottom: 4 },
     subtitle: { fontSize: 14, color: theme.colors.textSecondary },
-    moreBtn: { padding: 8, backgroundColor: '#ffffff', borderRadius: 8, borderWidth: 1, borderColor: theme.colors.borderColor },
+    moreBtn: { padding: 8, backgroundColor: theme.colors.bgCard, borderRadius: 8, borderWidth: 1, borderColor: theme.colors.borderColor },
     
-    card: { backgroundColor: theme.colors.bgCard, padding: 20, borderRadius: 16, borderWidth: 1, borderColor: '#f1f5f9' },
+    card: { backgroundColor: theme.colors.bgCard, padding: 20, borderRadius: 16, borderWidth: 1, borderColor: theme.colors.bgTertiary },
     cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 24 },
     iconBoxBlue: { width: 36, height: 36, borderRadius: 10, backgroundColor: theme.colors.infoBg, justifyContent: 'center', alignItems: 'center' },
     iconBoxGreen: { width: 36, height: 36, borderRadius: 10, backgroundColor: theme.colors.successBg, justifyContent: 'center', alignItems: 'center' },
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     picker: { height: 56, color: theme.colors.textPrimary, marginLeft: Platform.OS === 'android' ? 0 : 0, paddingLeft: 10 },
     
     btnPrimary: { backgroundColor: theme.colors.accentPrimary, padding: 14, borderRadius: 8, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 4 },
-    btnPrimaryText: { color: '#fff', fontWeight: '600', fontSize: 14 },
+    btnPrimaryText: { color: theme.colors.textOnAccent, fontWeight: '600', fontSize: 14 },
     
     securityText: { color: theme.colors.textSecondary, fontSize: 13, lineHeight: 20, marginBottom: 24 },
     

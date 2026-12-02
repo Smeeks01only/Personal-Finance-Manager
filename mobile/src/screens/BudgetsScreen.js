@@ -139,7 +139,7 @@ export default function BudgetsScreen() {
             <View style={styles.header}>
                 <Text style={styles.title}>Monthly Budgets</Text>
                 <TouchableOpacity onPress={openCreate} style={styles.btnPrimary}>
-                    <Plus size={16} color="#fff" />
+                    <Plus size={16} color={theme.colors.textOnAccent} />
                     <Text style={styles.btnPrimaryText}> Add</Text>
                 </TouchableOpacity>
             </View>
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 20 },
     title: { fontSize: 24, fontWeight: 'bold', color: theme.colors.textPrimary },
     btnPrimary: { flexDirection: 'row', backgroundColor: theme.colors.accentPrimary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: theme.radius.md, alignItems: 'center' },
-    btnPrimaryText: { color: '#fff', fontWeight: '600' },
+    btnPrimaryText: { color: theme.colors.textOnAccent, fontWeight: '600' },
     card: { backgroundColor: theme.colors.bgCard, padding: 20, borderRadius: theme.radius.lg, marginBottom: 16, ...theme.shadows.sm },
     cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
     name: { fontSize: 18, fontWeight: 'bold', color: theme.colors.textPrimary },
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     percentage: { fontSize: 12, fontWeight: 'bold' },
     
     // Modal
-    modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
+    modalOverlay: { flex: 1, backgroundColor: theme.colors.modalOverlay, justifyContent: 'flex-end' },
     modalContent: { backgroundColor: theme.colors.bgCard, borderTopLeftRadius: theme.radius.lg, borderTopRightRadius: theme.radius.lg, padding: 24 },
     modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
     modalTitle: { fontSize: 18, fontWeight: 'bold', color: theme.colors.textPrimary },
