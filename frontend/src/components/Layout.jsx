@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { PieChart, List, DollarSign, Target, LogOut, Bell, User } from 'lucide-react';
+import { PieChart, List, DollarSign, Target, LogOut, User, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 import './Layout.css';
 
 const Layout = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const { isDark, toggleTheme } = useTheme();
 
     const handleLogoutClick = () => {
         setShowLogoutModal(true);
@@ -52,6 +54,14 @@ const Layout = () => {
                         <h3>Welcome back, {displayName}! 👋</h3>
                     </div>
                     <div className="topbar-actions">
+                        <button
+                            onClick={toggleTheme}
+                            className="topbar-icon-btn"
+                            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                        >
+                            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+                        </button>
                         <button onClick={() => navigate('/profile')} className="topbar-icon-btn" title="Profile">
                             <User size={20} />
                         </button>

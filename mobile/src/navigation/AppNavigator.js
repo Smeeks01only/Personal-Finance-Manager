@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { AuthContext } from '../context/AuthContext';
 import { View, ActivityIndicator } from 'react-native';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 
 import LoginScreen from '../screens/Auth/LoginScreen';
 import RegisterScreen from '../screens/Auth/RegisterScreen';
@@ -14,6 +14,7 @@ const Stack = createStackNavigator();
 
 export default function AppNavigator() {
     const { userToken, isLoading } = useContext(AuthContext);
+    const { theme } = useTheme();
 
     if (isLoading) {
         return (

@@ -1,8 +1,8 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Dimensions } from 'react-native';
 import Svg, { Rect, Line, G, Text as SvgText } from 'react-native-svg';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import api from '../services/api';
 import { TrendingUp, TrendingDown, DollarSign, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react-native';
 import { useCurrency } from '../context/CurrencyContext';
@@ -11,6 +11,8 @@ const screenWidth = Dimensions.get('window').width;
 
 // ─── 6-Month Trend Bar Chart ─────────────────────────────────
 function TrendChart({ data }) {
+    const { theme } = useTheme();
+    const tc = useMemo(() => createTc(theme), [theme]);
     const chartWidth = screenWidth - 80;
     const chartHeight = 180;
     const barAreaHeight = 150;
@@ -90,6 +92,8 @@ function TrendChart({ data }) {
 
 // ─── Main Analysis Screen ────────────────────────────────────
 export default function AnalysisScreen() {
+    const { theme } = useTheme();
+    const styles = useMemo(() => createStyles(theme), [theme]);
     const { formatCurrency: fmt } = useCurrency();
     const [data, setData] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
@@ -294,7 +298,7 @@ export default function AnalysisScreen() {
 }
 
 // ─── Trend Chart Styles ──────────────────────────────────────
-const tc = StyleSheet.create({
+const createTc = (theme) => StyleSheet.create({
     legendRow: { flexDirection: 'row', justifyContent: 'center', gap: 20, marginTop: 12 },
     legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     legendDot: { width: 10, height: 10, borderRadius: 5 },
@@ -302,7 +306,7 @@ const tc = StyleSheet.create({
 });
 
 // ─── Main Styles ─────────────────────────────────────────────
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.bgPrimary,

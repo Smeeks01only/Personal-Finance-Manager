@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, ScrollView, Platform } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import api from '../services/api';
 import * as SecureStore from 'expo-secure-store';
 import { 
@@ -12,6 +12,8 @@ import {
 import { useCurrency } from '../context/CurrencyContext';
 
 export default function ProfileScreen({ navigation }) {
+    const { theme } = useTheme();
+    const styles = useMemo(() => createStyles(theme), [theme]);
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -258,7 +260,7 @@ export default function ProfileScreen({ navigation }) {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
     container: { flex: 1, backgroundColor: theme.colors.bgPrimary, padding: 20 },
     center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     

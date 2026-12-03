@@ -1,10 +1,10 @@
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useState, useEffect, useMemo } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
-import { PieChart, List, DollarSign, Target, User, LogOut, BarChart2 } from 'lucide-react-native';
+import { PieChart, List, DollarSign, Target, User, LogOut, BarChart2, Sun, Moon } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AuthContext } from '../context/AuthContext';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import * as SecureStore from 'expo-secure-store';
 
 import DashboardScreen from '../screens/DashboardScreen';
@@ -17,6 +17,8 @@ const Tab = createBottomTabNavigator();
 
 function CustomHeader({ navigation }) {
     const { logout } = useContext(AuthContext);
+    const { theme, isDark, toggleTheme } = useTheme();
+    const styles = useMemo(() => createStyles(theme), [theme]);
     const [displayName, setDisplayName] = useState('');
     const insets = useSafeAreaInsets();
 
@@ -42,9 +44,12 @@ function CustomHeader({ navigation }) {
     return (
         <View style={[styles.header, { paddingTop: insets.top, height: 70 + insets.top }]}>
             <View>
-                <Text style={styles.headerTitle}>Welcome back, {displayName}! 👋</Text>
+                <Text style={styles.headerTitle}>Hi {displayName} </Text>
             </View>
             <View style={styles.headerActions}>
+                <TouchableOpacity onPress={toggleTheme} style={styles.iconBtn} accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+                    {isDark ? <Sun size={20} color={theme.colors.textSecondary} /> : <Moon size={20} color={theme.colors.textSecondary} />}
+                </TouchableOpacity>
                 <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={styles.iconBtn}>
                     <User size={20} color={theme.colors.textSecondary} />
                 </TouchableOpacity>
@@ -58,6 +63,7 @@ function CustomHeader({ navigation }) {
 
 export default function MainNavigator() {
     const insets = useSafeAreaInsets();
+    const { theme } = useTheme();
     return (
         <Tab.Navigator
             screenOptions={({ route, navigation }) => ({
@@ -92,7 +98,7 @@ export default function MainNavigator() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
     header: {
         backgroundColor: theme.colors.bgSecondary,
         borderBottomWidth: 1,
@@ -103,8 +109,8 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     headerTitle: {
-        fontSize: 16,
-        fontWeight: '500',
+        fontSize: 21,
+        fontWeight: '800',
         color: theme.colors.textPrimary,
     },
     headerActions: {

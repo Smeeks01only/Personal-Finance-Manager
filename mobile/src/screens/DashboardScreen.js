@@ -1,8 +1,8 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Dimensions, TouchableOpacity } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import api from '../services/api';
 import { TrendingUp, TrendingDown, DollarSign, Wallet, ChevronRight } from 'lucide-react-native';
 import { useCurrency } from '../context/CurrencyContext';
@@ -11,6 +11,8 @@ const screenWidth = Dimensions.get('window').width;
 
 // ─── Custom Stacked Bar Chart ───────────────────────────────
 function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
+    const { theme } = useTheme();
+    const cs = useMemo(() => createCs(theme), [theme]);
     const chartHeight = 220;
     const barMaxHeight = 180;
     
@@ -117,6 +119,8 @@ function CustomBarChart({ data, totalIncome, totalExpenses, formatCurrency }) {
 
 // ─── Custom Donut Chart ─────────────────────────────────────
 function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
+    const { theme } = useTheme();
+    const ds = useMemo(() => createDs(theme), [theme]);
     const size = 130;
     const strokeWidth = 24;
     const radius = (size - strokeWidth) / 2;
@@ -225,6 +229,8 @@ function CustomDonutChart({ data, totalExpenses, formatCurrency }) {
 
 // ─── Main Dashboard Screen ──────────────────────────────────
 export default function DashboardScreen({ navigation }) {
+    const { theme } = useTheme();
+    const styles = useMemo(() => createStyles(theme), [theme]);
     const { formatCurrency } = useCurrency();
     const [summary, setSummary] = useState({
         total_balance: 0,
@@ -424,7 +430,7 @@ export default function DashboardScreen({ navigation }) {
 }
 
 // ─── Bar Chart Styles ───────────────────────────────────────
-const cs = StyleSheet.create({
+const createCs = (theme) => StyleSheet.create({
     legendRow: { flexDirection: 'row', gap: 16, marginBottom: 16 },
     legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     legendDot: { width: 10, height: 10, borderRadius: 5 },
@@ -453,7 +459,7 @@ const cs = StyleSheet.create({
 });
 
 // ─── Donut Chart Styles ─────────────────────────────────────
-const ds = StyleSheet.create({
+const createDs = (theme) => StyleSheet.create({
     donutRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
     donutWrap: { position: 'relative', width: 160, height: 160 },
     centerLabel: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center' },
@@ -479,7 +485,7 @@ const ds = StyleSheet.create({
 });
 
 // ─── Main Styles ────────────────────────────────────────────
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.bgPrimary,

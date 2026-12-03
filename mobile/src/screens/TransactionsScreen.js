@@ -1,13 +1,15 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Modal, TextInput, Alert, RefreshControl } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
-import { theme } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import api from '../services/api';
 import { Edit2, Trash2, Plus, X } from 'lucide-react-native';
 import { useCurrency } from '../context/CurrencyContext';
 
 export default function TransactionsScreen({ route }) {
+    const { theme } = useTheme();
+    const styles = useMemo(() => createStyles(theme), [theme]);
     const { formatCurrency, convertToBase, convertFromBase } = useCurrency();
     const [transactions, setTransactions] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -290,7 +292,7 @@ export default function TransactionsScreen({ route }) {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme) => StyleSheet.create({
     container: { flex: 1, backgroundColor: theme.colors.bgPrimary, paddingHorizontal: 20 },
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 20 },
     title: { fontSize: 24, fontWeight: 'bold', color: theme.colors.textPrimary },
