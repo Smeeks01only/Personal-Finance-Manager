@@ -39,7 +39,7 @@ const Layout = () => {
         <div className="layout">
             <aside className="sidebar">
                 <div className="sidebar-header">
-                    <h2>Finance<span className="accent">Hub</span></h2>
+                    <h2>tra<span className="accent">Casher</span></h2>
                 </div>
                 <nav className="sidebar-nav">
                     <Link to="/dashboard" className={`nav-item ${isActive('/dashboard')}`}><PieChart size={20}/> Dashboard</Link>
@@ -51,7 +51,7 @@ const Layout = () => {
             <main className="main-content">
                 <header className="topbar">
                     <div className="topbar-left">
-                        <h3>Welcome back, {displayName}! 👋</h3>
+                        <h2>Hi {displayName}</h2>
                     </div>
                     <div className="topbar-actions">
                         <button
